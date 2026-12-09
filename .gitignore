@@ -1,0 +1,18 @@
+# Interview notes. Kept locally. Not part of the assignment upload.
+interview-prep/
+
+# Accidental secret files. The app does not read these.
+.env
+azure.json
+.venv/
+.streamlit/secrets.toml
+
+# Caches and bytecode. Recreated by Python and pytest.
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# Runtime logs and Phase 1 eval runs. Recreated when the apps run.
+local_stats/
+local_stats/phase1_eval/

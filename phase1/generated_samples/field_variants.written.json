@@ -1,0 +1,49 @@
+{
+  "lastName": "טננהוים",
+  "firstName": "יהודה",
+  "idNumber": "002000008",
+  "gender": "נקבה",
+  "dateOfBirth": {
+    "day": "02",
+    "month": "02",
+    "year": "1995"
+  },
+  "address": {
+    "street": "הרמבם",
+    "houseNumber": "16",
+    "entrance": "1",
+    "apartment": "12",
+    "city": "אבן יהודה",
+    "postalCode": "6100000",
+    "poBox": "4567"
+  },
+  "landlinePhone": "",
+  "mobilePhone": "0502474947",
+  "jobType": "מלצרות",
+  "dateOfInjury": {
+    "day": "16",
+    "month": "04",
+    "year": "2022"
+  },
+  "timeOfInjury": "7:05",
+  "accidentLocation": "אחר",
+  "accidentAddress": "הורדים 8 תל אביב",
+  "accidentDescription": "החלקתי על רצפה רטובה",
+  "injuredBodyPart": "יד שמאל",
+  "signature": "present",
+  "formFillingDate": {
+    "day": "25",
+    "month": "01",
+    "year": "2023"
+  },
+  "formReceiptDateAtClinic": {
+    "day": "26",
+    "month": "01",
+    "year": "2023"
+  },
+  "medicalInstitutionFields": {
+    "healthFundMember": "לאומית",
+    "natureOfAccident": "כווייה",
+    "medicalDiagnoses": "שבר ביד"
+  }
+}

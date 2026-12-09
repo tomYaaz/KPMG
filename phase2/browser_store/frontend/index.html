@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <script>
+      const STORAGE_KEY = "kpmg-phase2-session";
+      const THEME_KEY = "kpmg-ui-theme";
+
+      function sendMessage(type, data) {
+        window.parent.postMessage(
+          Object.assign({ isStreamlitMessage: true, type: type }, data),
+          "*"
+        );
+      }
+
+      function setComponentValue(value) {
+        sendMessage("streamlit:setComponentValue", {
+          value: value,
+          dataType: "json",
+        });
+      }
+
+      function emptyState() {
+        return {
+          history: [],
+          profile: {},
+          phase: "collect",
+          confirmed: false,
+          language: "en",
+          pendingQuestion: "",
+          detailsSet: false,
+          qaStart: 0,
+        };
+      }
+
+      function readState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return emptyState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object") return emptyState();
+          const phase = parsed.phase === "confirm" || parsed.phase === "qa" ? parsed.phase : "collect";
+          return {
+            history: Array.isArray(parsed.history) ? parsed.history : [],
+            profile: parsed.profile && typeof parsed.profile === "object" ? parsed.profile : {},
+            phase: phase,
+          confirmed: Boolean(parsed.confirmed),
+          language: parsed.language === "he" ? "he" : "en",
+          pendingQuestion: typeof parsed.pendingQuestion === "string" ? parsed.pendingQuestion : "",
+          detailsSet: Boolean(parsed.detailsSet),
+          qaStart: Number.isInteger(parsed.qaStart) && parsed.qaStart > 0 ? parsed.qaStart : 0,
+          };
+        } catch (error) {
+          return emptyState();
+        }
+      }
+
+      function onRender(event) {
+        if (!event.data || event.data.type !== "streamlit:render") return;
+        const args = event.data.args || {};
+        if (args.kind === "theme") {
+          const next = args.save === "white" || args.save === "black" ? args.save : "";
+          if (next) window.localStorage.setItem(THEME_KEY, next);
+          const saved = next || window.localStorage.getItem(THEME_KEY);
+          setComponentValue(saved === "white" || saved === "black" ? saved : "");
+          sendMessage("streamlit:setFrameHeight", { height: 0 });
+          return;
+        }
+        if (args.save) {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(args.save));
+          setComponentValue(args.save);
+        } else {
+          setComponentValue(readState());
+        }
+        sendMessage("streamlit:setFrameHeight", { height: 0 });
+      }
+
+      window.addEventListener("message", onRender);
+      sendMessage("streamlit:componentReady", { apiVersion: 1 });
+      sendMessage("streamlit:setFrameHeight", { height: 0 });
+    </script>
+  </body>
+</html>

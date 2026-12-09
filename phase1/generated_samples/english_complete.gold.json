@@ -1,0 +1,49 @@
+{
+  "lastName": "Cohen",
+  "firstName": "Dana",
+  "idNumber": "123456782",
+  "gender": "זכר",
+  "dateOfBirth": {
+    "day": "14",
+    "month": "07",
+    "year": "1990"
+  },
+  "address": {
+    "street": "Herzl",
+    "houseNumber": "8",
+    "entrance": "2",
+    "apartment": "5",
+    "city": "Tel Aviv",
+    "postalCode": "6100000",
+    "poBox": ""
+  },
+  "landlinePhone": "035551212",
+  "mobilePhone": "0502474947",
+  "jobType": "Waiter",
+  "dateOfInjury": {
+    "day": "16",
+    "month": "04",
+    "year": "2022"
+  },
+  "timeOfInjury": "19:00",
+  "accidentLocation": "Waiter",
+  "accidentAddress": "8 Haveradim Tel Aviv",
+  "accidentDescription": "I slipped on a wet floor",
+  "injuredBodyPart": "Left hand",
+  "signature": "",
+  "formFillingDate": {
+    "day": "25",
+    "month": "01",
+    "year": "2023"
+  },
+  "formReceiptDateAtClinic": {
+    "day": "26",
+    "month": "01",
+    "year": "2023"
+  },
+  "medicalInstitutionFields": {
+    "healthFundMember": "מכבי",
+    "natureOfAccident": "Fall",
+    "medicalDiagnoses": "Laceration"
+  }
+}

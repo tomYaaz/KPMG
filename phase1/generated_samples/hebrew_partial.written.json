@@ -1,0 +1,49 @@
+{
+  "lastName": "טננהוים",
+  "firstName": "יהודה",
+  "idNumber": "123456782",
+  "gender": "זכר",
+  "dateOfBirth": {
+    "day": "02",
+    "month": "02",
+    "year": "1995"
+  },
+  "address": {
+    "street": "",
+    "houseNumber": "",
+    "entrance": "",
+    "apartment": "",
+    "city": "",
+    "postalCode": "",
+    "poBox": ""
+  },
+  "landlinePhone": "",
+  "mobilePhone": "",
+  "jobType": "",
+  "dateOfInjury": {
+    "day": "",
+    "month": "",
+    "year": ""
+  },
+  "timeOfInjury": "",
+  "accidentLocation": "",
+  "accidentAddress": "",
+  "accidentDescription": "",
+  "injuredBodyPart": "",
+  "signature": "",
+  "formFillingDate": {
+    "day": "",
+    "month": "",
+    "year": ""
+  },
+  "formReceiptDateAtClinic": {
+    "day": "",
+    "month": "",
+    "year": ""
+  },
+  "medicalInstitutionFields": {
+    "healthFundMember": "",
+    "natureOfAccident": "",
+    "medicalDiagnoses": ""
+  }
+}
